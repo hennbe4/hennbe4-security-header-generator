@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTTP Security Headers Generator — HennBe4 Open Source</title>
+  <meta name="description" content="Generator otomatis HTTP Security Headers siap salin untuk Cloudflare Transform Rules, Nginx, dan Apache oleh HennBe4." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --badge-bg: #dcfce7;
+      --badge-text: #166534;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #1e293b;
+        --text: #f8fafc;
+        --muted: #cbd5e1;
+        --border: #334155;
+        --accent: #3b82f6;
+        --accent-hover: #60a5fa;
+        --code-bg: #020617;
+        --code-text: #f1f5f9;
+        --badge-bg: #14532d;
+        --badge-text: #bbf7d0;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; color: var(--accent); text-decoration: none; }
+    .grade-pill {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .card-head label { font-weight: 700; font-size: 0.92rem; cursor: pointer; }
+    .card p { font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .output-box {
+      position: relative;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.83rem;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.55;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a id="brandLink" class="brand" href="#" target="_blank" rel="noopener">HennBe4 Open Source Tools</a>
+      <span id="gradeBadge" class="grade-pill">Estimasi Skor: Grade A+</span>
+    </header>
+
+    <h1>HTTP Security Headers Generator</h1>
+    <p class="subtitle">Susun aturan keamanan HTTP Response Headers siap salin untuk Cloudflare Transform Rules, Nginx, dan Apache (.htaccess).</p>
+
+    <div class="presets">
+      <button type="button" class="btn btn-primary" onclick="applyPreset('blogger')">Preset Blogger &amp; AdSense (Grade A+)</button>
+      <button type="button" class="btn" onclick="applyPreset('strict')">Preset Strict Web App (Grade A+)</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-head">
+          <label for="chkHsts">Strict-Transport-Security (HSTS)</label>
+          <input type="checkbox" id="chkHsts" checked onchange="renderOutput()" />
+        </div>
+        <p>Memaksa browser selalu memakai koneksi HTTPS terenkripsi.</p>
+        <input type="text" id="valHsts" value="max-age=31536000; includeSubDomains; preload" oninput="renderOutput()" />
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <label for="chkCsp">Content-Security-Policy (CSP)</label>
+          <input type="checkbox" id="chkCsp" checked onchange="renderOutput()" />
+        </div>
+        <p>Mencegah XSS dan membatasi sumber skrip/iframe yang diizinkan.</p>
+        <input type="text" id="valCsp" value="upgrade-insecure-requests; frame-ancestors 'self';" oninput="renderOutput()" />
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <label for="chkXfo">X-Frame-Options</label>
+          <input type="checkbox" id="chkXfo" checked onchange="renderOutput()" />
+        </div>
+        <p>Melindungi halaman dari serangan clickjacking di dalam iframe.</p>
+        <select id="valXfo" onchange="renderOutput()">
+          <option value="SAMEORIGIN" selected>SAMEORIGIN</option>
+          <option value="DENY">DENY</option>
+        </select>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <label for="chkXcto">X-Content-Type-Options</label>
+          <input type="checkbox" id="chkXcto" checked onchange="renderOutput()" />
+        </div>
+        <p>Mencegah browser menebak tipe MIME di luar deklarasi server.</p>
+        <input type="text" id="valXcto" value="nosniff" oninput="renderOutput()" />
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <label for="chkRef">Referrer-Policy</label>
+          <input type="checkbox" id="chkRef" checked onchange="renderOutput()" />
+        </div>
+        <p>Mengontrol informasi asal URL yang dikirim saat pengguna mengklik tautan keluar.</p>
+        <select id="valRef" onchange="renderOutput()">
+          <option value="strict-origin-when-cross-origin" selected>strict-origin-when-cross-origin</option>
+          <option value="no-referrer">no-referrer</option>
+          <option value="same-origin">same-origin</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <label for="chkPerm">Permissions-Policy</label>
+          <input type="checkbox" id="chkPerm" checked onchange="renderOutput()" />
+        </div>
+        <p>Membatasi akses API browser seperti lokasi, mikrofon, dan kamera.</p>
+        <input type="text" id="valPerm" value="geolocation=(), microphone=(), camera=()" oninput="renderOutput()" />
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabCloudflare" onclick="setTab('cloudflare')">Cloudflare Transform Rules</button>
+      <button type="button" class="tab-btn" id="tabNginx" onclick="setTab('nginx')">Nginx Config</button>
+      <button type="button" class="tab-btn" id="tabApache" onclick="setTab('apache')">Apache (.htaccess)</button>
+    </div>
+
+    <div class="output-box">
+      <button type="button" class="copy-btn" id="copyBtn" onclick="copyCode()">Salin Kode</button>
+      <code id="codeOutput"></code>
+    </div>
+
+    <footer>
+      Dikembangkan oleh <a id="footerLink" href="#" target="_blank" rel="noopener">HennBe4</a> · Tech, Cyber Awareness &amp; IT Infrastructure
+    </footer>
+  </div>
+
+  <script>
+    var currentTab = "cloudflare";
+    var blogUrl = "https://" + ["www", "hennbe4", "web", "id"].join(".");
+    document.getElementById("brandLink").href = blogUrl;
+    document.getElementById("footerLink").href = blogUrl;
+
+    function getHeaders() {
+      var list = [];
+      if (document.getElementById("chkHsts").checked) {
+        list.push({ name: "Strict-Transport-Security", value: document.getElementById("valHsts").value.trim() });
+      }
+      if (document.getElementById("chkCsp").checked) {
+        list.push({ name: "Content-Security-Policy", value: document.getElementById("valCsp").value.trim() });
+      }
+      if (document.getElementById("chkXfo").checked) {
+        list.push({ name: "X-Frame-Options", value: document.getElementById("valXfo").value.trim() });
+      }
+      if (document.getElementById("chkXcto").checked) {
+        list.push({ name: "X-Content-Type-Options", value: document.getElementById("valXcto").value.trim() });
+      }
+      if (document.getElementById("chkRef").checked) {
+        list.push({ name: "Referrer-Policy", value: document.getElementById("valRef").value.trim() });
+      }
+      if (document.getElementById("chkPerm").checked) {
+        list.push({ name: "Permissions-Policy", value: document.getElementById("valPerm").value.trim() });
+      }
+      return list;
+    }
+
+    function renderOutput() {
+      var headers = getHeaders();
+      var badge = document.getElementById("gradeBadge");
+      if (headers.length === 6) {
+        badge.textContent = "Estimasi Skor: Grade A+ (6/6 Aktif)";
+      } else if (headers.length >= 4) {
+        badge.textContent = "Estimasi Skor: Grade A / B (" + headers.length + "/6 Aktif)";
+      } else {
+        badge.textContent = "Estimasi Skor: Grade C / D (" + headers.length + "/6 Aktif)";
+      }
+
+      var out = "";
+      if (currentTab === "cloudflare") {
+        out = "# Cloudflare -> Rules -> Transform Rules -> Modify Response Header (Set static)\n\n";
+        headers.forEach(function(h, idx) {
+          out += (idx + 1) + ". Header name : " + h.name + "\n";
+          out += "   Value       : " + h.value + "\n\n";
+        });
+      } else if (currentTab === "nginx") {
+        out = "# Tambahkan di dalam blok server { ... } Nginx\n";
+        headers.forEach(function(h) {
+          out += 'add_header ' + h.name + ' "' + h.value + '" always;\n';
+        });
+      } else {
+        out = "# Tambahkan di dalam file .htaccess Apache\n<IfModule mod_headers.c>\n";
+        headers.forEach(function(h) {
+          out += '  Header always set ' + h.name + ' "' + h.value + '"\n';
+        });
+        out += "</IfModule>";
+      }
+      document.getElementById("codeOutput").textContent = out.trim();
+    }
+
+    function setTab(tab) {
+      currentTab = tab;
+      document.getElementById("tabCloudflare").classList.toggle("active", tab === "cloudflare");
+      document.getElementById("tabNginx").classList.toggle("active", tab === "nginx");
+      document.getElementById("tabApache").classList.toggle("active", tab === "apache");
+      renderOutput();
+    }
+
+    function applyPreset(type) {
+      ["chkHsts", "chkCsp", "chkXfo", "chkXcto", "chkRef", "chkPerm"].forEach(function(id) {
+        document.getElementById(id).checked = true;
+      });
+      if (type === "blogger") {
+        document.getElementById("valCsp").value = "upgrade-insecure-requests; frame-ancestors 'self';";
+        document.getElementById("valXfo").value = "SAMEORIGIN";
+      } else {
+        document.getElementById("valCsp").value = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'none';";
+        document.getElementById("valXfo").value = "DENY";
+      }
+      renderOutput();
+    }
+
+    function copyCode() {
+      var text = document.getElementById("codeOutput").textContent;
+      navigator.clipboard.writeText(text).then(function() {
+        var btn = document.getElementById("copyBtn");
+        btn.textContent = "Tersalin!";
+        setTimeout(function() { btn.textContent = "Salin Kode"; }, 1800);
+      });
+    }
+
+    renderOutput();
+  </script>
+</body>
+</html>
